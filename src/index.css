@@ -1,0 +1,445 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #0A0E1A;
+  --bg-header: #0D1322;
+  --bg-drawer: #0F1525;
+  --bg-card: #111726;
+  --border-card: #1E2638;
+  --radius-card: 16px;
+
+  --bg-input: #0D1220;
+  --border-input: #252D42;
+  --radius-input: 10px;
+  --placeholder-input: #5A6378;
+
+  --text-white: #FFFFFF;
+  --text-muted: #8A93A8;
+  --text-faint: #5A6378;
+
+  --accent-yellow: #FFD60A;
+  --text-on-accent: #1A1F71;
+
+  --btn-navy-bg: #111A5E;
+  --btn-navy-border: #1E2A80;
+  --btn-navy-text: #E6E9FF;
+
+  --btn-danger-bg: #2A1118;
+  --btn-danger-border: #4A1D26;
+  --btn-danger-text: #F26D6D;
+
+  --color-success: #3DDC84;
+  --color-error: #FF6B6B;
+}
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #0A0E1A;
+  color: #FFFFFF;
+  min-height: 100vh;
+}
+
+/* JetBrains Mono for numbers and timestamps */
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom focus ring as per design spec: 2px yellow outline */
+.focus-ring-accent:focus-visible {
+  outline: 2px solid #FFD60A;
+  outline-offset: 2px;
+}
+
+/* Custom input styling as per spec:
+   input background #0D1220, input border 1px #252D42, input radius 10px, input height 44px, input text 16px white, placeholder #5A6378 */
+.custom-input {
+  background-color: #0D1220;
+  border: 1px solid #252D42;
+  border-radius: 10px;
+  height: 44px;
+  font-size: 16px;
+  color: #FFFFFF;
+  padding-left: 14px;
+  padding-right: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.custom-input::placeholder {
+  color: #5A6378;
+}
+
+.custom-input:focus {
+  border-color: #FFD60A;
+  box-shadow: 0 0 0 1px #FFD60A;
+}
+
+/* Form field label styling as per spec:
+   12px, uppercase, letter spacing 0.12em, color muted #8A93A8, weight 600, with a red asterisk style " *" for required */
+.field-label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #8A93A8;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.field-label .required {
+  color: #FF6B6B;
+}
+
+/* Buttons: height 41px, radius 10px, 16px semibold */
+.btn-primary {
+  height: 41px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  background-color: #FFD60A;
+  color: #1A1F71;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid #FFD60A;
+  outline-offset: 2px;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  height: 41px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  background-color: #111A5E;
+  border: 1px solid #1E2A80;
+  color: #E6E9FF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #162277;
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-secondary:focus-visible {
+  outline: 2px solid #FFD60A;
+  outline-offset: 2px;
+}
+
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  height: 41px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  background-color: #2A1118;
+  border: 1px solid #4A1D26;
+  color: #F26D6D;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #381620;
+}
+
+.btn-danger:focus-visible {
+  outline: 2px solid #FF6B6B;
+  outline-offset: 2px;
+}
+
+/* Card base */
+.app-card {
+  background-color: #111726;
+  border: 1px solid #1E2638;
+  border-radius: 16px;
+}
+
+/* Custom scrollbar for drawer & content */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0E1A;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E2638;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #252D42;
+}
+
+/* Rich Text Editor Body Styling:
+   DM Sans 17px, line height 1.6, paragraphs with 12px spacing,
+   styled headings, quotes with a left border, code blocks on a dark background,
+   tables with borders, check-mark bullet lines kept as written */
+.tiptap-editor-content {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #FFFFFF;
+  min-height: 430px;
+  outline: none;
+  padding: 16px;
+}
+
+.tiptap-editor-content p {
+  margin-bottom: 12px;
+}
+
+.tiptap-editor-content p:last-child {
+  margin-bottom: 0;
+}
+
+.tiptap-editor-content h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-top: 24px;
+  margin-bottom: 14px;
+  color: #FFFFFF;
+  line-height: 1.3;
+}
+
+.tiptap-editor-content h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 12px;
+  color: #FFFFFF;
+  line-height: 1.35;
+}
+
+.tiptap-editor-content h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin-top: 16px;
+  margin-bottom: 10px;
+  color: #FFFFFF;
+  line-height: 1.4;
+}
+
+.tiptap-editor-content ul {
+  list-style-type: disc;
+  padding-left: 24px;
+  margin-bottom: 12px;
+}
+
+.tiptap-editor-content ol {
+  list-style-type: decimal;
+  padding-left: 24px;
+  margin-bottom: 12px;
+}
+
+.tiptap-editor-content li {
+  margin-bottom: 4px;
+}
+
+.tiptap-editor-content blockquote {
+  border-left: 3px solid #FFD60A;
+  padding-left: 14px;
+  margin: 14px 0;
+  color: #8A93A8;
+  font-style: italic;
+  background: rgba(255, 214, 10, 0.05);
+  border-radius: 0 8px 8px 0;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.tiptap-editor-content code {
+  font-family: 'JetBrains Mono', monospace;
+  background: #0D1220;
+  border: 1px solid #252D42;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 14px;
+  color: #FFD60A;
+}
+
+.tiptap-editor-content pre,
+.prompt-box,
+pre.prompt-box {
+  background-color: #F1F3EE;
+  color: #1E1E1E;
+  border: 1px solid #E3E5DE;
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin: 18px 0;
+  font-family: 'JetBrains Mono', 'Roboto Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace;
+  font-size: 14.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.tiptap-editor-content pre code,
+.prompt-box code {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: #1E1E1E !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+
+.tiptap-editor-content hr {
+  border: none;
+  border-top: 1px solid #1E2638;
+  margin: 20px 0;
+}
+
+.tiptap-editor-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+  table-layout: fixed;
+  border: 1px solid #1E2638;
+}
+
+.tiptap-editor-content th,
+.tiptap-editor-content td {
+  border: 1px solid #1E2638;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tiptap-editor-content th {
+  background: #0D1322;
+  font-weight: 600;
+  color: #8A93A8;
+  font-size: 14px;
+}
+
+.tiptap-editor-content a {
+  color: #FFD60A;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* TipTap Placeholder */
+.tiptap-editor-content p.is-editor-empty:first-child::before {
+  color: #5A6378;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Prompt Box Copy Button styles matching reference screenshot */
+.prompt-copy-btn,
+.code-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #0D1117;
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  height: 42px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.prompt-copy-btn:hover,
+.code-copy-btn:hover {
+  background-color: #1E232B;
+  color: #FFFFFF;
+}
+
+.prompt-copy-btn:active,
+.code-copy-btn:active {
+  background-color: #000000;
+}
+
+pre[data-copy="false"] .prompt-copy-btn,
+pre[data-copy="false"] .code-copy-bar,
+pre[data-copy="false"] .code-copy-btn {
+  display: none !important;
+}
+
+/* Text indentation transitions and classes */
+.tiptap-editor-content p[style*="margin-left"],
+.tiptap-editor-content h1[style*="margin-left"],
+.tiptap-editor-content h2[style*="margin-left"],
+.tiptap-editor-content h3[style*="margin-left"],
+.tiptap-editor-content blockquote[style*="margin-left"],
+.tiptap-editor-content li[style*="margin-left"],
+.tiptap-editor-content [data-indent] {
+  transition: margin-left 0.15s ease-out, padding-left 0.15s ease-out;
+}
+
+.indent-1, .ql-indent-1, [data-indent="1"] { margin-left: 24px !important; }
+.indent-2, .ql-indent-2, [data-indent="2"] { margin-left: 48px !important; }
+.indent-3, .ql-indent-3, [data-indent="3"] { margin-left: 72px !important; }
+.indent-4, .ql-indent-4, [data-indent="4"] { margin-left: 96px !important; }
+.indent-5, .ql-indent-5, [data-indent="5"] { margin-left: 120px !important; }
+.indent-6, .ql-indent-6, [data-indent="6"] { margin-left: 144px !important; }
+.indent-7, .ql-indent-7, [data-indent="7"] { margin-left: 168px !important; }
+.indent-8, .ql-indent-8, [data-indent="8"] { margin-left: 192px !important; }
+
+/* Play Store Link at the bottom of the article:
+   guaranteed non-overlapping, clear of floats, with generous top spacing */
+.playstore-link-container {
+  display: block !important;
+  width: 100% !important;
+  clear: both !important;
+  position: static !important;
+  margin-top: 36px !important;
+  margin-bottom: 24px !important;
+  padding-top: 20px !important;
+  box-sizing: border-box !important;
+}
+

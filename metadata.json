@@ -1,0 +1,6 @@
+{
+  "name": "Opal Tech Admin Panel",
+  "description": "Admin panel for Opal Tech Android app content management powered by Supabase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
